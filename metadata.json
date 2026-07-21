@@ -1,0 +1,6 @@
+{
+  "name": "Texas Signs Inc",
+  "description": "High-fidelity Awwwards-inspired cinematic 3D scrolling signs company website optimized for Frisco Texas business owners",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

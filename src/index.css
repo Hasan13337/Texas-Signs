@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Roboto:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --theme-primary-300: #d8b4fe;
+  --theme-primary-400: #c084fc;
+  --theme-primary-500: #a855f7;
+  --theme-primary-600: #9333ea;
+  --theme-primary-950: #3b0764;
+
+  --theme-secondary-600: #4f46e5;
+  --theme-secondary-500: #6366f1;
+  --theme-secondary-400: #818cf8;
+  --theme-secondary-300: #a5b4fc;
+  --theme-secondary-200: #c7d2fe;
+  --theme-secondary-950: #1e1b4b;
+
+  --glow-rgb: 168, 85, 247;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Outfit", var(--font-sans);
+  --font-roboto: "Roboto", var(--font-sans);
+
+  --color-purple-300: var(--theme-primary-300);
+  --color-purple-400: var(--theme-primary-400);
+  --color-purple-500: var(--theme-primary-500);
+  --color-purple-600: var(--theme-primary-600);
+  --color-purple-950: var(--theme-primary-950);
+
+  --color-indigo-600: var(--theme-secondary-600);
+  --color-indigo-500: var(--theme-secondary-500);
+  --color-indigo-400: var(--theme-secondary-400);
+  --color-indigo-300: var(--theme-secondary-300);
+  --color-indigo-200: var(--theme-secondary-200);
+  --color-indigo-950: var(--theme-secondary-950);
+}
+
+/* Base custom resets */
+html, body {
+  background-color: #0a0a0c;
+  color: #f3f4f6;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--glow-rgb), 0.25);
+  border: 2px solid #060608;
+  border-radius: 9999px;
+  transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--glow-rgb), 0.6);
+}
+
+/* Custom trailer styling (system cursor remains visible for max accessibility) */
+.custom-trail {
+  mix-blend-mode: difference;
+}
+
+
+/* Custom glow animations for cinematic neons */
+.glow-text {
+  text-shadow: 0 0 10px rgba(var(--glow-rgb), 0.4), 0 0 30px rgba(var(--glow-rgb), 0.2);
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 15px rgba(var(--glow-rgb), 0.5);
+  border-color: rgba(var(--glow-rgb), 0.6);
+}
+
+/* Radial Vignette over visual Canvas fields */
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 30%, #0a0a0c 95%);
+}
+
+/* Hide scrollbars but keep functional scroll indices */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll smooth snaps */
+.snap-y-mandatory {
+  scroll-snap-type: y mandatory;
+}
+
+.snap-section-item {
+  scroll-snap-align: start;
+}
+
+/* Form input custom sliders */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-primary-500);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--theme-primary-500);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-primary-500);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--theme-primary-500);
+  border: none;
+}
